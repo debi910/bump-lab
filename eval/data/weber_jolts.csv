@@ -1,0 +1,9 @@
+profile,length_m,height_m,flat_m,speed_kmh,car,peak_g
+Watts 100 mm,3.7,0.100,0,25,Suzuki Swift,0.67
+Watts 100 mm,3.7,0.100,0,25,Chevrolet Monte Carlo,0.57
+Watts 75 mm,3.7,0.075,0,29,Suzuki Swift,0.56
+Watts 75 mm,3.7,0.075,0,29,Chevrolet Monte Carlo,0.33
+Seminole 100 mm,6.7,0.100,3,40,Suzuki Swift,0.70
+Seminole 100 mm,6.7,0.100,3,40,Chevrolet Monte Carlo,0.62
+Seminole 75 mm,6.7,0.075,3,44,Suzuki Swift,0.61
+Seminole 75 mm,6.7,0.075,3,44,Chevrolet Monte Carlo,0.52

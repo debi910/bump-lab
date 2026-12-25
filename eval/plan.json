@@ -1,0 +1,33 @@
+{
+  "status": "Written and committed before the ride model was run on either dataset.",
+  "disclosure": [
+    "The measured values had been read before this plan was written. The held-out humps are held out from fitting, not from sight.",
+    "Always answering 0.57 g, the mean of the jolt data, gives an error of about 0.08 g, because drivers choose speeds that feel alike. Test 1 checks the physics; it is not evidence of beating a simple guess.",
+    "Egyptian vehicles stand in for Indian ones. The van values describe an ambulance van and stand in for a microbus.",
+    "Hump length strongly predicts speed in this data, so the length rules below are the tougher comparison and are always reported."
+  ],
+  "test1_jolt": {
+    "question": "Does the car model reproduce measured peak jolts without tuning?",
+    "data": "eval/data/weber_jolts.csv",
+    "source": "https://nacto.org/wp-content/uploads/towards_north_american_geometric_design_for_speed_humps_weber.pdf",
+    "prediction": "Largest absolute vertical acceleration of the car body at its centre of mass, circular hump, published generic car values",
+    "metric": "Mean absolute error in g over 8 values",
+    "passBar": 0.15
+  },
+  "test2_speed": {
+    "question": "Can one comfort limit per vehicle predict the speed people choose over a hump?",
+    "data": "eval/data/egypt_humps.csv",
+    "source": "https://doi.org/10.1155/2018/3093594",
+    "humpShape": "sinusoidal",
+    "split": { "method": "Fisher-Yates shuffle of row indices using mulberry32", "seed": 20261225, "calibrationHumps": 8, "heldOutHumps": 16 },
+    "vehicles": { "v85_microbus_kmh": "van", "v85_car_kmh": "car", "v85_motorcycle_kmh": "motorcycle" },
+    "prediction": "Lowest speed at which the peak jolt reaches the limit. Speeds searched from 3 to 60 km/h in 0.5 steps with linear interpolation; 60 if the limit is never reached.",
+    "fit": "Limit from 0.05 to 3 g in 0.01 steps with the lowest mean absolute error on the calibration humps; the smaller limit wins ties",
+    "metric": "Mean absolute error in km/h over 48 held-out speeds",
+    "passBarKmh": 5,
+    "baselineToBeat": "height",
+    "baselines": { "mean": [], "height": ["height_m"], "length": ["length_m"], "lengthAndHeight": ["length_m", "height_m"] },
+    "confidence": "95% bootstrap over whole held-out humps, 10000 resamples, seed 7"
+  },
+  "ifTest2Fails": "The speed prediction leaves the headline. The headline becomes the measured gap between Bhubaneswar humps and the road code."
+}
