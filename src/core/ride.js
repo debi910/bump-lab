@@ -4,20 +4,22 @@ const G = 9.81;
 
 // Half-vehicle ride model: body heave and pitch, two axles, and an optional rider on a sprung seat.
 // Displacements are measured from rest. Tyres push but never pull, so wheels can leave the road.
-export function simulate(v, road, roadLength, speedKmh, { dt = 0.0005, record = false } = {}) {
+export function simulate(v, road, roadLength, speedKmh, { dt = 0.0005, record = false, path = wheelPath(road, v.wheelRadius) } = {}) {
   const speed = speedKmh / 3.6;
   const wheelbase = v.a + v.b;
   const rider = v.rider;
   const carried = v.sprungMass + (rider ? rider.mass : 0);
   const restFront = (carried * v.b / wheelbase + v.unsprungFront) * G;
   const restRear = (carried * v.a / wheelbase + v.unsprungRear) * G;
-  const path = wheelPath(road, v.wheelRadius);
   const start = v.wheelRadius + 0.05;
   const half = dt / 2;
   const steps = Math.ceil(((roadLength + 2 * start + wheelbase) / speed + 1.5) / dt);
 
-  // Road height at every half step for each axle.
-  const heights = offset => Float64Array.from({ length: 2 * steps + 3 }, (_, i) => path(-start + speed * i * half - offset));
+  // Road height at every half step for each axle. The road is flat outside 0..roadLength.
+  const heights = offset => Float64Array.from({ length: 2 * steps + 3 }, (_, i) => {
+    const x = -start + speed * i * half - offset;
+    return x < -v.wheelRadius || x > roadLength + v.wheelRadius ? 0 : path(x);
+  });
   const roadFront = heights(0), roadRear = heights(wheelbase);
 
   // s = [body, pitch, front axle, rear axle, rider, then the five matching velocities]

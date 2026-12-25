@@ -1,6 +1,6 @@
 // Runs the two committed tests in plan.json and writes results.json. Usage: npm run eval
 import { readFileSync, writeFileSync } from 'node:fs';
-import { makeHump } from '../src/core/hump.js';
+import { makeHump, wheelPathTable } from '../src/core/hump.js';
 import { simulate } from '../src/core/ride.js';
 import { VEHICLES } from '../src/core/vehicles.js';
 
@@ -59,7 +59,8 @@ const limits = {}, rows = [];
 for (const [col, id] of Object.entries(p2.vehicles)) {
   const curves = humps.map(h => {
     const road = makeHump({ shape: p2.humpShape, length: h.length_m, height: h.height_m });
-    return speeds.map(s => simulate(VEHICLES[id], road, h.length_m, s).peakG);
+    const path = wheelPathTable(road, VEHICLES[id].wheelRadius, h.length_m);
+    return speeds.map(s => simulate(VEHICLES[id], road, h.length_m, s, { path }).peakG);
   });
   let best = { mae: Infinity };
   for (let k = 5; k <= 300; k++) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeHump, wheelPath } from '../src/core/hump.js';
+import { makeHump, wheelPath, wheelPathTable } from '../src/core/hump.js';
 import { simulate } from '../src/core/ride.js';
 import { VEHICLES } from '../src/core/vehicles.js';
 
@@ -64,4 +64,9 @@ test('answer does not depend on the time step', () => {
 test('tyre can leave the road but never pulls down on the vehicle', () => {
   const r = simulate(VEHICLES.motorcycle, makeHump({ shape: 'circular', length: 0.5, height: 0.12 }), 0.5, 50, { record: true });
   assert.ok(r.trace.every(s => s.contactFront >= 0 && s.contactRear >= 0)); assert.ok(r.airborne);
+});
+test('the wheel path table gives the same jolt as working the path out exactly', () => {
+  const v = VEHICLES.motorcycle, road = makeHump({ shape: 'sinusoidal', length: 0.5, height: 0.12 });
+  const path = wheelPathTable(road, v.wheelRadius, 0.5);
+  for (const s of [5, 20, 45]) near(simulate(v, road, 0.5, s, { path }).peakG / simulate(v, road, 0.5, s).peakG, 1, 0.002);
 });

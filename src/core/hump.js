@@ -33,3 +33,17 @@ export function wheelPath(road, radius, samples = 120) {
     return top;
   };
 }
+
+// The same path sampled every millimetre, for running many speeds over one hump quickly.
+export function wheelPathTable(road, radius, roadLength) {
+  const step = 0.001;
+  const path = wheelPath(road, radius);
+  const n = Math.ceil((roadLength + 2 * radius) / step) + 1;
+  const table = Float64Array.from({ length: n + 1 }, (_, i) => path(-radius + i * step));
+  return x => {
+    const p = (x + radius) / step;
+    if (p <= 0 || p >= n) return 0;
+    const i = Math.floor(p);
+    return table[i] + (p - i) * (table[i + 1] - table[i]);
+  };
+}
