@@ -1,0 +1,11 @@
+# Changelog
+
+All work was done during the hackathon. Times are IST.
+
+## 25 December 2026
+- Ride model with its own checks, and the evaluation plan with pass marks, committed before any results.
+- Evaluation run: crossing-speed test passed, jolt test failed. Both are in `eval/results.json`.
+
+## 26 December 2026
+- Road-code check (IRC 99-2018) and speed prediction, with tests that hold the app to the evaluation's numbers.
+- Fixed a naming clash that hid each hump's size in `eval/results.json`. No scores changed.

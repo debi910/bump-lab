@@ -75,7 +75,7 @@ for (const [col, id] of Object.entries(p2.vehicles)) {
   });
   for (const i of held) {
     const h = humps[i];
-    rows.push({ hump: i + 1, vehicle: id, length: h.length_m, height: h.height_m, measured: h[col], model: round(speedAt(curves[i], best.limit), 2),
+    rows.push({ hump: i + 1, vehicle: id, lengthM: h.length_m, heightM: h.height_m, measured: h[col], model: round(speedAt(curves[i], best.limit), 2),
       ...Object.fromEntries(rules.map(([n, f]) => [n, round(f(h), 2)])) });
   }
 }
