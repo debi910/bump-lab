@@ -23,7 +23,7 @@ npm run eval                  # repeats the evaluation, about 20 seconds
 
 ## The problem
 
-- A study of 12 speed breakers on Bhubaneswar's main roads found an [average length of 1.88 m](https://www.istiee.unict.it/sites/default/files/files/ET_2021_81_1.pdf). The shortest hump in the [road code, IRC 99-2018](https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf), is 3 m.
+- A study of 12 speed breakers on Bhubaneswar's main roads found an [average length of 1.88 m](https://www.istiee.unict.it/sites/default/files/files/ET_2021_81_1.pdf). The shortest round hump in the [road code, IRC 99-2018](https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf), is 3 m.
 - India recorded [11,084 crashes and 3,409 deaths at speed breakers in 2015](https://swarajyamag.com/amp/story/insta/nine-lives-lost-daily-in-accidents-due-to-speed-breakers-parliament-told). We did not find a newer national count.
 - A speed breaker has to do three things at once: be gentle at a sensible speed, slow everyone else, and meet the code. That trade-off is the game.
 

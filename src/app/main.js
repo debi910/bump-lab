@@ -93,7 +93,7 @@ function judge(id, kmh, known) {
   }
   const jolt = facts.jolt, times = `${jolt.toFixed(1)}×`;
   if (allDone()) return say('ok', 'Bump fixed', 'Gentle on the patient, slow for traffic and within the road code. Now compare it with the first bump.');
-  if (jolt > 1) return say('bad', `The patient takes ${times} the comfort limit`, same(hump, FIRST) ? 'This is the average speed breaker measured in Bhubaneswar. Drag it longer.' : 'Still harsh at 20 km/h. Try a longer bump.');
+  if (jolt > 1) return say('bad', `The patient takes ${times} the comfort limit`, same(hump, FIRST) ? 'This is the average speed breaker measured in Bhubaneswar. Drag it longer.' : hump.height > 0.1 ? 'Too high for an ambulance at 20 km/h. Lower it.' : 'Still harsh at 20 km/h. Try a longer bump.');
   say('ok', `Gentle on the patient, at ${times} the limit`, $('job-legal').className !== 'ok' ? 'But it does not meet the road code yet.' : 'But motorcycles or cars can go too fast. Make it a little higher.');
 }
 
@@ -143,6 +143,7 @@ try {
   stage = createStage($('scene'));
   const fit = () => {
     const wide = innerWidth > 820, jobs = $('jobs').getBoundingClientRect();
+    $('jolt').style.top = wide ? `${jobs.bottom + 8}px` : '';
     stage.setInset({ left: wide ? jobs.right : 0, right: 0, top: wide ? 150 : 120, bottom: $('bench').offsetHeight + (wide ? 0 : jobs.height) });
   };
   fit(); addEventListener('resize', fit);
