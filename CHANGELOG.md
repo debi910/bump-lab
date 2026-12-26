@@ -9,3 +9,4 @@ All work was done during the hackathon. Times are IST.
 ## 26 December 2026
 - Road-code check (IRC 99-2018) and speed prediction, with tests that hold the app to the evaluation's numbers.
 - Fixed a naming clash that hid each hump's size in `eval/results.json`. No scores changed.
+- Playable 3D street in PlayCanvas: draggable bump, three vehicles, live jolt trace, side-by-side comparison, "Not sure" state, evidence panel and share links.

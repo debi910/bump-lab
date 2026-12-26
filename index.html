@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bump Lab: test-drive a speed breaker</title>
+<meta name="description" content="Shape a speed breaker, send an ambulance, a motorcycle and a car over it, and check it against India's road code.">
+<meta name="theme-color" content="#0c1220">
+<meta property="og:title" content="Bump Lab: test-drive a speed breaker">
+<meta property="og:description" content="We test-drive the car, but never the bump.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f2b90f'/><path d='M4 23Q16 5 28 23Z' fill='%2317181a'/></svg>">
+<link rel="preload" href="vendor/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/playcanvas.min.mjs">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="scene" aria-label="3D night street with a speed breaker"></canvas>
+
+<div id="scrim"></div>
+<header>
+  <h1><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M1 18Q22 -9 43 18Z"/></svg>Bump Lab</h1>
+  <nav>
+    <button id="share">Share</button>
+    <button id="open-proof">Can I trust this?</button>
+  </nav>
+</header>
+
+<section id="verdict" aria-live="polite">
+  <p id="verdict-main">We test-drive the car, but never the bump.</p>
+  <p id="verdict-sub">Loading the street…</p>
+  <div id="jolt" class="jolt" hidden></div>
+</section>
+
+<div id="split-labels" hidden><span id="label-before"></span><span id="label-mine"></span><div id="jolt-before" class="jolt"></div><div id="jolt-mine" class="jolt"></div><button id="close-split">Back to my bump</button></div>
+<div id="slowmo" hidden>Slow motion</div>
+
+<section id="jobs" aria-label="Your job">
+  <h2>Fix this bump</h2>
+  <ul>
+    <li id="job-gentle"><i></i><b>Gentle</b><span>The ambulance crosses at 20&nbsp;km/h without a harsh jolt</span><em></em></li>
+    <li id="job-slow"><i></i><b>Slow</b><span>Motorcycles and cars stay at 35&nbsp;km/h or less</span><em></em></li>
+    <li id="job-legal"><i></i><b>Legal</b><span>Meets India's road code, IRC&nbsp;99</span><em></em></li>
+  </ul>
+</section>
+
+<section id="bench">
+  <div class="editor">
+    <div class="editor-head">
+      <h2>Drag the bump</h2>
+      <div class="shape" role="radiogroup" aria-label="Bump shape">
+        <button role="radio" data-shape="circular">Round</button><button role="radio" data-shape="sinusoidal">Smooth ends</button>
+      </div>
+      <button id="reset" class="quiet">Start again</button>
+    </div>
+    <svg id="section" aria-label="Side view of the bump"></svg>
+    <p class="note">Side view. Height is drawn 5 times larger.</p>
+  </div>
+  <div class="traffic">
+    <h2>Send one over</h2>
+    <button class="send" data-id="van"><b>Ambulance</b><span id="speed-van">at 20 km/h</span></button>
+    <button class="send" data-id="motorcycle"><b>Motorcycle</b><span id="speed-motorcycle"></span></button>
+    <button class="send" data-id="car"><b>Car</b><span id="speed-car"></span></button>
+    <button id="compare" disabled>Compare with the first bump</button>
+    <p class="note" id="fuel"></p>
+  </div>
+</section>
+
+<dialog id="proof" aria-labelledby="proof-title">
+  <button class="close" aria-label="Close">Close</button>
+  <h2 id="proof-title">Can I trust this?</h2>
+  <p class="lead">For speed, within limits. We set one comfort limit per vehicle using 8 real humps, then predicted driver speeds on 16 others.</p>
+  <div class="proof-grid">
+    <figure>
+      <svg id="chart" viewBox="0 0 420 340" role="img" aria-label="Predicted against measured crossing speeds"></svg>
+      <figcaption>Each dot is one vehicle type on one hump the model was not fitted to. On the line means exactly right.</figcaption>
+    </figure>
+    <div>
+      <p class="big"><b id="mae"></b> average error over 48 speeds</p>
+      <table>
+        <caption>Average error, km/h</caption>
+        <tbody id="rules"></tbody>
+      </table>
+      <p>A simple rule based on length does slightly better on speed alone. The ride model is here because it also shows what the jolt does to a patient, and how the shape changes it.</p>
+    </div>
+  </div>
+  <h3>What is real here</h3>
+  <dl>
+    <dt>Real</dt><dd>The <a href="https://doi.org/10.1155/2018/3093594">24 measured humps and driver speeds</a>, the <a href="https://www.istiee.unict.it/sites/default/files/files/ET_2021_81_1.pdf">average Bhubaneswar hump</a> you start with, and the <a href="https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf">IRC 99-2018</a> limits.</dd>
+    <dt>Stand-in</dt><dd>The driver speeds were measured in Egypt. The ambulance's comfort limit comes from microbus drivers there.</dd>
+    <dt>Simulated</dt><dd>All movement, jolts and predicted speeds. Jolts are shown against each vehicle's own limit, not as real-world g.</dd>
+    <dt>Illustrative</dt><dd>The street, the patient and the shops.</dd>
+  </dl>
+  <h3>Where it stops</h3>
+  <p>It gives no verdict outside the humps it has data for, 0.5 to 4.9 m long and 8 to 12 cm high. It does not predict crashes or approve construction. Only the road authority can approve a real speed breaker, and the code advises against them on bus routes.</p>
+  <p><a href="https://github.com/debi910/bump-lab">Code, data and tests</a>. Built with <a href="https://playcanvas.com">PlayCanvas</a>.</p>
+</dialog>
+<noscript>Bump Lab needs JavaScript and WebGL.</noscript>
+<script type="module" src="src/app/main.js"></script>
+</body>
+</html>
