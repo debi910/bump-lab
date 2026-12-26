@@ -10,3 +10,4 @@ All work was done during the hackathon. Times are IST.
 - Road-code check (IRC 99-2018) and speed prediction, with tests that hold the app to the evaluation's numbers.
 - Fixed a naming clash that hid each hump's size in `eval/results.json`. No scores changed.
 - Playable 3D street in PlayCanvas: draggable bump, three vehicles, live jolt trace, side-by-side comparison, "Not sure" state, evidence panel and share links.
+- Merged the street into fewer draw calls (405 down to 208 per frame) and stopped background tabs from lowering the picture quality.

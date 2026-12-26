@@ -31,7 +31,11 @@ export function createStage(canvas) {
   moon.addComponent('light', { type: 'directional', color: hex('#9db2de'), intensity: 0.95 });
   moon.setLocalEulerAngles(38, 14, 0);
   app.root.addChild(moon);
-  buildStreet(kit, app.root);
+  // The street never moves, so its many small parts are merged into a few draw calls.
+  const street = new pc.Entity('street'), merged = app.batcher.addGroup('street', false, 60);
+  app.root.addChild(street);
+  buildStreet(kit, street);
+  street.find(n => n.render && !kit.halos.includes(n)).forEach(n => { n.render.batchGroupId = merged.id; });
 
   const cameras = rigLayers.map((layer, i) => {
     const e = new pc.Entity();
@@ -93,14 +97,16 @@ export function createStage(canvas) {
 
   let playing = false, split = false, clock = 0, done = null, onFrame = () => {}, inset = { left: 0, right: 0, top: 0, bottom: 0 };
   const look = new pc.Vec3(1, 0.9, 0);
-  let distance = 11, quality = 1, frames20 = 0, spent = 0;
+  let distance = 11, quality = 1, frames = 0, spent = 0, slowRuns = 0;
 
   // Draw fewer pixels on machines that cannot keep up.
   function watchSpeed(dt) {
+    if (dt > 0.5) { frames = spent = slowRuns = 0; return; } // the tab was in the background
     spent += dt;
-    if (++frames20 < 20) return;
-    if (spent / 20 > 1 / 28 && quality > 0.5) { quality -= 0.25; layout(); }
-    frames20 = spent = 0;
+    if (++frames < 20) return;
+    slowRuns = spent / frames > 1 / 28 ? slowRuns + 1 : 0;
+    if (slowRuns === 2 && quality > 0.5) { quality -= 0.25; slowRuns = 0; layout(); }
+    frames = spent = 0;
   }
 
   function play(id, kmh, { before = null } = {}) {
